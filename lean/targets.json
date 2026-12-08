@@ -24,6 +24,30 @@
           "value": "该结论给出仅由模数决定的显式平移量，使逆形式幂级数的整数指数系数在充分靠后的所有位置上模该数同余。"
         }
       },
+      "review": {
+        "boundary_cases": "n=1 reads degree one. k=1 and k=2 have prescribed shift one. All higher powers of two, odd prime powers, and composites are included.",
+        "correspondence": {
+          "conclusion": "For each k≥1 there exists N≥1 with a(n+phi(k)²) congruent to a(n) modulo k for every n≥N.",
+          "correspondence": "The formal inverse gives precisely the ODE by the chain rule. The factorial and offset reproduce the source terms. A period dividing phi(k)² gives the specified shift and that positive shift is itself an allowed period.",
+          "definitions": "The formula uses the unique S in Q[[x]] with S(0)=0 and S′=(1+S²)² and a(n)=(2n−1)![x^(2n−1)]S for n≥1.",
+          "hypotheses": "Positive modulus k and the source index range n≥1. The series and integer sequence are supplied as witnesses and determine the source sequence.",
+          "reviewer": "site-review-rL2AfC6C-PWH51_ES9oik62y5EckB-Ozwl5kdlmeuB4",
+          "scope": "All positive moduli for A281180. The OEIS mod-7 example and accompanying rectangular-pattern observation, and the companion OEIS sequences, have their own scope.",
+          "source_statement": "OEIS A281180 NAME, FORMULA, OFFSET and the February 18, 2026 COMMENT assert eventual modular periodicity with period dividing phi(k)² for every positive integer k."
+        },
+        "dependencies": "OEIS A281180 internal revision 86 fixes the original records. Su's manuscript v1 supplies the full later written result. The candidate Lean adapter compiles against the frozen target and TrureTuring commit 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f.",
+        "domains": "S is rational formal, a(n) is integral, and its defining index is n≥1. The modulus is any positive natural number.",
+        "evidence": {
+          "audit_sha256": "68aca02a3c11a148d57a119bbdb55094bab07aa5e618af755612aa631a9f7101",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ed8dfda90bc6e19db114754165d67bfde7bd9c400a1e3ed8d977175265cb6bc4"
+        },
+        "nonvacuity": "The formal primitive has unit linear coefficient. Its inverse is unique, and the integral derivation yields the entire EGF series and its integer odd coefficients.",
+        "preparer": "site-publication-462fd6aee9399c7a878339b775d19353deea8455",
+        "reviewer": "site-review-rL2AfC6C-PWH51_ES9oik62y5EckB-Ozwl5kdlmeuB4",
+        "source_sha256": "72df3dce0bc89fa14dfc2433f8ab8592f9414352e18ea1f4b3f589e9d73c0e78",
+        "target_digest": "35364af98832e9fa4b1c4258995e6de5f04eaa5bcbb3913cde9606bab7fd7870"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "462fd6aee9399c7a878339b775d19353deea8455",
         "sha256": "72df3dce0bc89fa14dfc2433f8ab8592f9414352e18ea1f4b3f589e9d73c0e78"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "35364af98832e9fa4b1c4258995e6de5f04eaa5bcbb3913cde9606bab7fd7870"
     }
   }
