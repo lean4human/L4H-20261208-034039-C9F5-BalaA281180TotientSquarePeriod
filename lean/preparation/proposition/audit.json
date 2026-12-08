@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The initial coefficient is zero and the linear coefficient is one. Formal reversion applies at the origin.",
+      "clause": "normalized-formal-series",
+      "conclusion": "This specifies the unique OEIS series S. For the second OEIS formula, the derivative of (x/(1+x²)+atan(x))/2 equals (1+x²)⁻² and its constant coefficient is zero.",
+      "definitions": "The OEIS primitive has zero constant term. If F is the zero-constant primitive of (1+x²)⁻², then F has linear coefficient 1 and F(S)=x is equivalent to the displayed ODE by the formal chain rule.",
+      "dependencies": "The formal chain rule and coefficientwise antiderivative over Q justify the source equivalence. TrureTuring's pinned result supplies the witnesses.",
+      "hypotheses": "The powers are taken in Q[[x]], where antiderivation and the substitution of a series with constant term zero are defined.",
+      "nonvacuity": "The integral derivation D=(1+x²)² d/dx supplies S via the rational series with coefficient [xⁱ]S=[x⁰]Dⁱx/i!.",
+      "quantifiers": "The single formal series S is fixed before all sequence indices and moduli.",
+      "scope_and_credit": "OEIS A281180 NAME and first two FORMULA lines, also FORMULA (4.a) and (5.a). The submission uses the mathematical series normalization recorded there.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "OEIS offset 1,2 starts at n=1. The first term is [x]S=1 and a(0) is outside the defining and eventual ranges.",
+      "clause": "integer-egf-and-index",
+      "conclusion": "The integer witness equals the source sequence at every OEIS index. In Su's notation S′=C⁴ gives a(n)=(2n−2)![x^(2n−2)]C⁴=b_(2,4)(n−1).",
+      "definitions": "PowerSeries.coeff extracts the ordinary coefficient of degree 2n−1. The displayed factorial is the exact EGF conversion, and the equality compares a(n) as a rational number.",
+      "dependencies": "TrureTuring's eCoeff definition unfolds to exactly the factorial expression. Its flow derivative and flow multiplicativity give the source equation.",
+      "hypotheses": "Lean uses natural-number degrees, and n≥1 ensures 2*n−1 is the intended positive odd degree.",
+      "nonvacuity": "D preserves Z[x], so [x⁰]D^(2n−1)x is integral. Its first five values agree with the OEIS data.",
+      "quantifiers": "The same integral sequence a works for all n≥1 and for all positive moduli.",
+      "scope_and_credit": "The A281180 entry is credited to Paul D. Hanna in 2017. Its sequence definition and the 2026 modular conjecture have separate attribution. Su's Corollary 3.3 gives the exact one-place index correspondence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Moduli 1 and 2 are included with phi=1. The same quantifier covers all prime powers, including powers of two, and all composites. k=0 is outside the positive domain.",
+      "clause": "all-positive-moduli-tail-period",
+      "conclusion": "Every multiple of a positive eventual period is an eventual period. Conversely the prescribed shift is itself positive and a divisor of itself. The least eventual period, if used, divides the shift by the division algorithm on the periodic tail.",
+      "definitions": "Nat.totient is Euler's phi, linked as A000010 in the OEIS comment. Int.ModEq with the positive integer cast of k encodes equality of reduced residues.",
+      "dependencies": "Su, Theorem 3.2 and Corollary 3.3, gives the all-moduli written proof. The pinned Lean theorem combines operator congruences for every prime power by totient divisibility and prime-power divisibility.",
+      "hypotheses": "The source requires only k≥1. Primality and prime-power restrictions occur in the proof of local congruences.",
+      "nonvacuity": "The integral flow constructs the actual source coefficients. The pinned proof supplies a finite threshold N=k²+1.",
+      "quantifiers": "Every positive k admits its own N≥1. The resulting congruence holds at every n≥N.",
+      "scope_and_credit": "Peter Bala's dated OEIS COMMENT is the conjecture. Lien-Hung Su's Zenodo manuscript v1 dated October 31, 2026 gives the written solution. TrureTuring independently provides the cited Lean proof at the fixed commit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ed8dfda90bc6e19db114754165d67bfde7bd9c400a1e3ed8d977175265cb6bc4",
+  "repository": "lean4human/L4H-20261208-034039-C9F5-BalaA281180TotientSquarePeriod",
+  "reviewer_operation": "site-review-rL2AfC6C-PWH51_ES9oik62y5EckB-Ozwl5kdlmeuB4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the live OEIS NAME, FORMULA, OFFSET and dated COMMENT against revision 86, Su’s manuscript and Appendix A, and the actual production English and Chinese records against the exact Lean target. The zero-constant formal antiderivative normalizes the inverse, and multiplication by the odd factorial with n starting at one recovers the integer sequence. The single quantified COMMENT is accounted for by the prescribed shift for every positive modulus. The accompanying mod-7 example and qualitative two-dimensional remark concern additional structure. Su handles that subject through Propositions 3.4 and 3.6, while Theorem 3.2 and Corollary 3.3 supply the full period result via a(n)=b_(2,4)(n−1). The fixed Lean result is definitionally equal to the frozen target and provides both witnesses and every required congruence.",
+  "source_digest": "72df3dce0bc89fa14dfc2433f8ab8592f9414352e18ea1f4b3f589e9d73c0e78",
+  "target_id": "proposition"
+}
