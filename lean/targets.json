@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-034039-C9F5-BalaA281180TotientSquarePeriod",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Peter Bala conjectured in his February 18, 2026 OEIS comment that for every positive integer modulus $k$, the sequence A281180 reduced modulo $k$ is eventually periodic with a positive period dividing $\\varphi(k)^2$, where $\\varphi$ is Euler's totient function. Equivalently, for every $k\\ge 1$ there is an integer $N\\ge 1$ such that\n$$a(n+\\varphi(k)^2)\\equiv a(n)\\pmod{k}\\qquad(n\\ge N).$$\n\nLien-Hung Su gives a written solution in Corollary 3.3 of the manuscript dated October 31, 2026. Its identification $a(n)=b_{2,4}(n-1)$ transfers Theorem 3.2 to A281180. The result also gives a period dividing $\\varphi(k)^2/2$ for $k\\ge 3$ and period one for $k=1,2$.",
+          "title": "Bala’s totient-square period conjecture for OEIS A281180",
+          "value": "The bound gives an explicit shift, determined by the modulus alone, that preserves every sufficiently late residue of the integer coefficients of this inverse formal series."
+        },
+        "zh": {
+          "statement": "Peter Bala 在 2026 年 2 月 18 日的 OEIS 评论中提出猜想。对每个正整数模数 $k$，将 A281180 逐项模 $k$ 后得到的数列最终周期，且有一个整除 $\\varphi(k)^2$ 的正周期，其中 $\\varphi$ 为欧拉函数。等价地，对每个 $k\\ge 1$，存在整数 $N\\ge 1$，使得\n$$a(n+\\varphi(k)^2)\\equiv a(n)\\pmod{k}\\qquad(n\\ge N).$$\n\nLien-Hung Su 在 2026 年 10 月 31 日文稿的推论 3.3 给出了书面解答。该推论以 $a(n)=b_{2,4}(n-1)$ 将定理 3.2 用于 A281180。该结果还给出 $k\\ge 3$ 时整除 $\\varphi(k)^2/2$ 的周期，以及 $k=1,2$ 时的周期 $1$。",
+          "title": "Bala 关于 OEIS A281180 的欧拉函数平方周期猜想",
+          "value": "该结论给出仅由模数决定的显式平移量，使逆形式幂级数的整数指数系数在充分靠后的所有位置上模该数同余。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Bala"
+        ],
+        "locator": "OEIS A281180 internal format, %C comment by Peter Bala dated February 18, 2026. The %N definition, first two %F formulas and %O offset specify the sequence.",
+        "path": "README.md",
+        "prior_credit": "Peter Bala posed the conjecture in the OEIS comment dated February 18, 2026. Lien-Hung Su’s manuscript dated October 31, 2026 proves the all-positive-moduli result in Corollary 3.3. The separately cited TrureTuring theorem provides a Lean-checked proof of the exact claim, including the source-series and integrality witnesses.",
+        "revision": "462fd6aee9399c7a878339b775d19353deea8455",
+        "sha256": "72df3dce0bc89fa14dfc2433f8ab8592f9414352e18ea1f4b3f589e9d73c0e78"
+      },
+      "state": "preparing",
+      "target_digest": "35364af98832e9fa4b1c4258995e6de5f04eaa5bcbb3913cde9606bab7fd7870"
+    }
+  }
 }
