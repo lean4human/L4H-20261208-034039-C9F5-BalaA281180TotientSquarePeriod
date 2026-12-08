@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $S\\in\\mathbb Q[[x]]$ be the formal series with $S(0)=0$ and $S'(x)=(1+S(x)^2)^2$. Equivalently, $S$ is the compositional inverse of the formal antiderivative of $(1+x^2)^{-2}$ with zero constant term.",
+      "id": "normalized-formal-series",
+      "lean_fragment": "∃ S : PowerSeries ℚ,\n    PowerSeries.constantCoeff S = 0 ∧\n    PowerSeries.derivative S = (1 + S ^ 2) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n\\ge 1$, define\n$$a(n)=(2n-1)!\\,[x^{2n-1}]S(x),$$",
+      "id": "integer-egf-and-index",
+      "lean_fragment": "∃ a : ℕ → ℤ,\n      (∀ n : ℕ, 1 ≤ n →\n        (a n : ℚ) =\n          ((2 * n - 1).factorial : ℚ) * PowerSeries.coeff (2 * n - 1) S)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Peter Bala conjectured in his February 18, 2026 OEIS comment that for every positive integer modulus $k$, the sequence A281180 reduced modulo $k$ is eventually periodic with a positive period dividing $\\varphi(k)^2$, where $\\varphi$ is Euler's totient function.",
+      "id": "all-positive-moduli-tail-period",
+      "lean_fragment": "∀ k : ℕ, 1 ≤ k → ∃ N : ℕ, 1 ≤ N ∧\n        ∀ n : ℕ, N ≤ n →\n          Int.ModEq (k : ℤ) (a (n + (Nat.totient k) ^ 2)) (a n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-462fd6aee9399c7a878339b775d19353deea8455",
+  "reading": {
+    "en": {
+      "contribution": "For every positive modulus the frozen assertion gives the explicit shift phi(k)² on the tail of the integer EGF sequence A281180.",
+      "credit": "Peter Bala posed this conjecture in the OEIS comment dated February 18, 2026. Lien-Hung Su supplied the written all-modulus solution in Corollary 3.3 and Theorem 3.2 of the Zenodo manuscript v1 dated October 31, 2026. The pinned TrureTuring result supplies a Lean proof with the source-series and integer-coefficient witnesses.",
+      "motivation": "Bala’s mod-7 example exhibits a cycle of length 18 and motivates a modulus-dependent period bound for the sequence defined by formal reversion.",
+      "statement": "Peter Bala conjectured in his February 18, 2026 OEIS comment that for every positive integer modulus $k$, the sequence A281180 reduced modulo $k$ is eventually periodic with a positive period dividing $\\varphi(k)^2$, where $\\varphi$ is Euler's totient function. Equivalently, for every $k\\ge 1$ there is an integer $N\\ge 1$ such that\n$$a(n+\\varphi(k)^2)\\equiv a(n)\\pmod{k}\\qquad(n\\ge N).$$\n\nLien-Hung Su gives a written solution in Corollary 3.3 of the manuscript dated October 31, 2026. Its identification $a(n)=b_{2,4}(n-1)$ transfers Theorem 3.2 to A281180. The result also gives a period dividing $\\varphi(k)^2/2$ for $k\\ge 3$ and period one for $k=1,2$.",
+      "title": "Bala’s totient-square period conjecture for OEIS A281180"
+    },
+    "zh": {
+      "contribution": "冻结命题对每个正整数模数给出显式平移量 φ(k)²，使 A281180 的整数指数系数在尾部逐项同余。",
+      "credit": "Peter Bala 在 2026 年 2 月 18 日的 OEIS 评论中提出猜想。Lien-Hung Su 在 2026 年 10 月 31 日发布的 Zenodo 文稿 v1 的定理 3.2 和推论 3.3 给出全模数的书面解答。固定提交中的 TrureTuring 证明给出了源级数和整数系数见证。",
+      "motivation": "Bala 的模 7 算例展示了长为 18 的周期，由此提出用模数控制该形式反演数列的最终周期。",
+      "statement": "Peter Bala 在 2026 年 2 月 18 日的 OEIS 评论中提出猜想。对每个正整数模数 $k$，将 A281180 逐项模 $k$ 后得到的数列最终周期，且有一个整除 $\\varphi(k)^2$ 的正周期，其中 $\\varphi$ 为欧拉函数。等价地，对每个 $k\\ge 1$，存在整数 $N\\ge 1$，使得\n$$a(n+\\varphi(k)^2)\\equiv a(n)\\pmod{k}\\qquad(n\\ge N).$$\n\nLien-Hung Su 在 2026 年 10 月 31 日文稿的推论 3.3 给出了书面解答。该推论以 $a(n)=b_{2,4}(n-1)$ 将定理 3.2 用于 A281180。该结果还给出 $k\\ge 3$ 时整除 $\\varphi(k)^2/2$ 的周期，以及 $k=1,2$ 时的周期 $1$。",
+      "title": "Bala 关于 OEIS A281180 的欧拉函数平方周期猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-034039-C9F5-BalaA281180TotientSquarePeriod",
+  "review_scope": {
+    "boundary_cases": "n=1 reads degree one. k=1 and k=2 have prescribed shift one. All higher powers of two, odd prime powers, and composites are included.",
+    "correspondence": {
+      "conclusion": "For each k≥1 there exists N≥1 with a(n+phi(k)²) congruent to a(n) modulo k for every n≥N.",
+      "correspondence": "The formal inverse gives precisely the ODE by the chain rule. The factorial and offset reproduce the source terms. A period dividing phi(k)² gives the specified shift and that positive shift is itself an allowed period.",
+      "definitions": "The formula uses the unique S in Q[[x]] with S(0)=0 and S′=(1+S²)² and a(n)=(2n−1)![x^(2n−1)]S for n≥1.",
+      "hypotheses": "Positive modulus k and the source index range n≥1. The series and integer sequence are supplied as witnesses and determine the source sequence.",
+      "reviewer": "site-review-rL2AfC6C-PWH51_ES9oik62y5EckB-Ozwl5kdlmeuB4",
+      "scope": "All positive moduli for A281180. The OEIS mod-7 example and accompanying rectangular-pattern observation, and the companion OEIS sequences, have their own scope.",
+      "source_statement": "OEIS A281180 NAME, FORMULA, OFFSET and the February 18, 2026 COMMENT assert eventual modular periodicity with period dividing phi(k)² for every positive integer k."
+    },
+    "dependencies": "OEIS A281180 internal revision 86 fixes the original records. Su's manuscript v1 supplies the full later written result. The candidate Lean adapter compiles against the frozen target and TrureTuring commit 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f.",
+    "domains": "S is rational formal, a(n) is integral, and its defining index is n≥1. The modulus is any positive natural number.",
+    "nonvacuity": "The formal primitive has unit linear coefficient. Its inverse is unique, and the integral derivation yields the entire EGF series and its integer odd coefficients.",
+    "preparer": "site-publication-462fd6aee9399c7a878339b775d19353deea8455",
+    "reviewer": "site-review-rL2AfC6C-PWH51_ES9oik62y5EckB-Ozwl5kdlmeuB4",
+    "source_sha256": "72df3dce0bc89fa14dfc2433f8ab8592f9414352e18ea1f4b3f589e9d73c0e78",
+    "target_digest": "35364af98832e9fa4b1c4258995e6de5f04eaa5bcbb3913cde9606bab7fd7870"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "OEIS A281180 internal format, %C comment by Peter Bala dated February 18, 2026. The %N definition, first two %F formulas and %O offset specify the sequence.",
+    "path": "README.md",
+    "prior_credit": "Peter Bala posed the conjecture in the OEIS comment dated February 18, 2026. Lien-Hung Su’s manuscript dated October 31, 2026 proves the all-positive-moduli result in Corollary 3.3. The separately cited TrureTuring theorem provides a Lean-checked proof of the exact claim, including the source-series and integrality witnesses.",
+    "revision": "462fd6aee9399c7a878339b775d19353deea8455",
+    "sha256": "72df3dce0bc89fa14dfc2433f8ab8592f9414352e18ea1f4b3f589e9d73c0e78"
+  },
+  "source_digest": "72df3dce0bc89fa14dfc2433f8ab8592f9414352e18ea1f4b3f589e9d73c0e78",
+  "sources": {
+    "README.md": {
+      "sha256": "72df3dce0bc89fa14dfc2433f8ab8592f9414352e18ea1f4b3f589e9d73c0e78"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Derivative\nimport Mathlib.Data.Int.ModEq\nimport Mathlib.Data.Nat.Factorial.Basic\nimport Mathlib.Data.Nat.Totient\n\ndef wishpool_target_prop : Prop :=\n  ∃ S : PowerSeries ℚ,\n    PowerSeries.constantCoeff S = 0 ∧\n    PowerSeries.derivative S = (1 + S ^ 2) ^ 2 ∧\n    ∃ a : ℕ → ℤ,\n      (∀ n : ℕ, 1 ≤ n →\n        (a n : ℚ) =\n          ((2 * n - 1).factorial : ℚ) * PowerSeries.coeff (2 * n - 1) S) ∧\n      ∀ k : ℕ, 1 ≤ k → ∃ N : ℕ, 1 ≤ N ∧\n        ∀ n : ℕ, N ≤ n →\n          Int.ModEq (k : ℤ) (a (n + (Nat.totient k) ^ 2)) (a n)\n",
+    "state": "preparing",
+    "target_digest": "35364af98832e9fa4b1c4258995e6de5f04eaa5bcbb3913cde9606bab7fd7870"
+  },
+  "target_id": "proposition"
+}
